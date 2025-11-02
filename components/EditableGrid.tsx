@@ -165,7 +165,14 @@ function EditableGrid({
                         backgroundColor: isSelected ? '#047857' : '#1c191780',
                       }}
                       onMouseEnter={(e) => {
+                        // Update hover color
                         e.currentTarget.style.backgroundColor = isSelected ? '#059669' : '#04785740';
+
+                        // When dragging over a 30-min cell, toggle both 15-min blocks
+                        if (isDragging) {
+                          handleBlockToggle(dayIndex, timeBlockIndex, dragMode);
+                          handleBlockToggle(dayIndex, timeBlockIndex + 1, dragMode);
+                        }
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.backgroundColor = isSelected ? '#047857' : '#1c191780';
@@ -180,13 +187,6 @@ function EditableGrid({
                         // Toggle both 15-min blocks in this 30-min window
                         handleBlockToggle(dayIndex, timeBlockIndex, mode);
                         handleBlockToggle(dayIndex, timeBlockIndex + 1, mode);
-                      }}
-                      onMouseEnter={() => {
-                        // When dragging over a 30-min cell, toggle both 15-min blocks
-                        if (isDragging) {
-                          handleBlockToggle(dayIndex, timeBlockIndex, dragMode);
-                          handleBlockToggle(dayIndex, timeBlockIndex + 1, dragMode);
-                        }
                       }}
                     />
                   );
