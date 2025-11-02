@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  schedules Schedule[]
+
+  @@map("users")
+}
+
+model Week {
+  id        Int        @id @default(autoincrement())
+  title     String     @unique
+  startDate DateTime
+  endDate   DateTime
+  schedules Schedule[]
+
+  @@map("weeks")
+}
+
+model Schedule {
+  id               Int      @id @default(autoincrement())
+  userId           Int
+  weekId           Int
+  selectedSchedule Json
+  updatedAt        DateTime @default(now()) @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+  week Week @relation(fields: [weekId], references: [id])
+
+  @@unique([userId, weekId])
+  @@index([userId])
+  @@index([weekId])
+  @@map("schedules")
+}
